@@ -117,6 +117,9 @@ odoo_role_logrotate_odoo:
 # Install dev helpers scripts
 odoo_role_dev_helpers: true
 
+# PDFKiln version, on Debian and on Ubuntu 22.04 and later
+odoo_role_pdfkiln_version: "1.5.0"
+
 # wkhtmltopdf version
 wkhtmltox_version_jammy: "0.12.6.1-2"
 wkhtmltox_version_bionic: "0.12.6-1"

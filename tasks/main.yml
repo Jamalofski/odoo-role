@@ -73,17 +73,13 @@
     odoo_role_pip_version: "19.3.1"
   when: odoo_role_odoo_version == "12.0" and odoo_role_pip_version is not defined
 
-- name: Check if wkhtmltopdf is installed
-  shell: set -o pipefail && dpkg -s wkhtmltox | grep 'install ok installed'
-  args:
-    executable: /bin/bash
-  register: wkhtmltox_installed
-  failed_when: false
-  changed_when: false
+- name: Check if wkhtmltopdf is installed (PDFKiln or wkhtmltox)
+  ansible.builtin.package_facts:
+    manager: apt
 
 - import_tasks: wkhtmltopdf.yml
   become: true
-  when: wkhtmltox_installed.rc == 1
+  when: "'pdfkiln' not in ansible_facts.packages and 'wkhtmltox' not in ansible_facts.packages"
 
 - import_tasks: pyenv.yml
   become: true
